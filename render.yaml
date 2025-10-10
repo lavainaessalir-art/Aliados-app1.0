@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: aliados_app
+    env: node
+    buildCommand: cd frontend && npm install && npm run build
+    startCommand: node server.js
+    rootDir: .
