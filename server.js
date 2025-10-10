@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const app = express();
 
 app.use(cors());
@@ -86,6 +87,14 @@ app.post('/redimir', (req, res) => {
   cupon.nombreCliente = nombreCliente;
   cupon.whatsapp = whatsapp;
   res.json({ mensaje: 'Cupón redimido correctamente', cupon });
+});
+
+const buildPath = path.join(__dirname, 'frontend', 'build');
+app.use(express.static(buildPath));
+
+// Catch-all: sirve index.html para rutas que no sean API
+app.get('*', (req, res) => {
+  res.sendFile(path.join(buildPath, 'index.html'));
 });
 
 app.listen(4000, () => {
