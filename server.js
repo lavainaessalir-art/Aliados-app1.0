@@ -93,7 +93,7 @@ const buildPath = path.join(__dirname, 'frontend', 'build');
 app.use(express.static(buildPath));
 
 // Catch-all: sirve index.html para rutas que no sean API
-app.get('*', (req, res) => {
+app.use((req, res) => {
   res.sendFile(path.join(buildPath, 'index.html'));
 });
 
